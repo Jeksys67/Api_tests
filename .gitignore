@@ -1,0 +1,8 @@
+#
+.idea/
+.pytest_cache/
+logs/
+.env
+docker-compose
+requirments
+api.txt
