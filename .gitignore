@@ -1,8 +1,9 @@
 #
 .idea/
-.pytest_cache/
+**/.pytest_cache/
 logs/
 .env
 docker-compose
 requirments
 api.txt
+**/__pycache__/
