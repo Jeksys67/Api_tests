@@ -11,8 +11,7 @@ class TestUpdateGroup:
         group_request = GroupRequest(name=new_group_name)
         updated_group = university_service.update_name_group(
             group_id=create_group.id,
-            group_request=group_request
-        )
+            group_request=group_request)
 
         assert updated_group.name == new_group_name, \
             (f"Wrong group name, Actual: '{updated_group.name}', "

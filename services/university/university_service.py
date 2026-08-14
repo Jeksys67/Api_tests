@@ -6,7 +6,6 @@ from services.university.helpers.student_helper import StudentHelper
 from services.university.helpers.teacher_helper import TeacherHelper
 from services.university.models.grade_request import GradeRequest
 from services.university.models.grade_response import GradeResponse
-from services.university.models.grade_statistics_request import GradeStatisticsRequest
 from services.university.models.grade_statistics_response import GradeStatisticResponse
 from services.university.models.group_request import GroupRequest
 from services.university.models.group_response import GroupResponse
@@ -52,8 +51,25 @@ class UniversityService(BaseService):
         response = self.student_helper.delete_student(student_id=student_id)
         return SuccessResponse(**response.json())
 
-    def show_grade_statistics(self, statistics_request: GradeStatisticsRequest) -> GradeStatisticResponse:
-        response = self.grade_helper.get_grade_stats(params=statistics_request.model_dump(exclude_none=True))
+    def show_grade_statistics(
+            self,
+            student_id: int | None = None,
+            teacher_id: int | None = None,
+            group_id: int | None = None) -> GradeStatisticResponse:
+        params = {
+            "student_id": student_id,
+            "teacher_id": teacher_id,
+            "group_id": group_id
+        }
+
+        params = {
+            key: value
+            for key, value in params.items()
+            if value is not None
+        }
+
+        response = self.grade_helper.get_grade_stats(params=params)
+
         return GradeStatisticResponse(**response.json())
 
     def show_teacher_info(self, teacher_id: int) -> TeacherResponse:

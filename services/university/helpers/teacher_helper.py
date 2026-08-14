@@ -14,7 +14,8 @@ class TeacherHelper(BaseHelper):
         return response
 
     def get_teacher(self, teacher_id: int) -> requests.Response:
-        response = self.api_utils.get(self.build_endpoint(self.GET_TEACHER_ENDPOINT, teacher_id))
+        endpoint = f"{self.GET_TEACHER_ENDPOINT}{teacher_id}/"
+        response = self.api_utils.get(endpoint)
         return response
 
 

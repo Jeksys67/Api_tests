@@ -14,5 +14,6 @@ class StudentHelper(BaseHelper):
         return response
 
     def delete_student(self, student_id: int) -> requests.Response:
-        response = self.api_utils.delete(self.build_endpoint(self.DELETE_STUDENT_ENDPOINT, student_id))
+        endpoint = f"{self.DELETE_STUDENT_ENDPOINT}{student_id}/"
+        response = self.api_utils.delete(endpoint)
         return response

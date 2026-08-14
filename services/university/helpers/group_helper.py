@@ -14,5 +14,6 @@ class GroupHelper(BaseHelper):
         return response
 
     def put_group(self, group_id: int, json: dict) -> requests.Response:
-        response = self.api_utils.put(self.build_endpoint(self.UPDATE_GROUP_ENDPOINT, group_id), json=json)
+        endpoint = f"{self.UPDATE_GROUP_ENDPOINT}{group_id}/"
+        response = self.api_utils.put(endpoint, json=json)
         return response

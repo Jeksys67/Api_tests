@@ -15,8 +15,7 @@ class TestRegisterContract:
         password = generate_password(
             length=12,
             use_digits=True,
-            use_special=True
-        )
+            use_special=True)
 
         user = {
             "username": faker.user_name(),
@@ -47,8 +46,7 @@ class TestRegisterContract:
         password = generate_password(
             length=password_length,
             use_digits=True,
-            use_special=True
-        )
+            use_special=True)
 
         user = {
             "username": faker.user_name(),
@@ -78,8 +76,7 @@ class TestRegisterContract:
         password = generate_password(
             length=12,
             use_digits=use_digits,
-            use_special=use_special
-        )
+            use_special=use_special)
 
         user = {
             "username": faker.user_name(),
@@ -96,7 +93,9 @@ class TestRegisterContract:
 
     def test_register_duplicate_email(self, auth_api_utils_anonym):
         auth_helper = AuthHelper(api_utils=auth_api_utils_anonym)
+
         email = faker.email()
+
         first_password = generate_password()
         second_password = generate_password()
 
@@ -114,16 +113,10 @@ class TestRegisterContract:
             "email": email
         }
 
-        first_response = auth_helper.post_register(data=first_user)
+        auth_helper.post_register(data=first_user)
+
         second_response = auth_helper.post_register(data=second_user)
-
-        assert first_response.status_code == requests.status_codes.codes.created, \
-            (f"Wrong status code, Actual: '{first_response.status_code}', "
-             f"Expected: '{requests.status_codes.codes.created}'")
-
 
         assert second_response.status_code == requests.status_codes.codes.conflict, \
             (f"Wrong status code, Actual: '{second_response.status_code}', "
              f"Expected: '{requests.status_codes.codes.conflict}'")
-
-

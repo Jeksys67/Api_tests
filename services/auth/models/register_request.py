@@ -18,6 +18,6 @@ class RegisterRequest(BaseModel):
             raise ValueError("Password must contains at least one digit")
 
         if not any(char in SPECIAL_CHARS for char in password):
-            raise ValueError("Password must contains at least one special symbol;")
+            raise ValueError("Password must contains at least one special symbol")
 
         return password

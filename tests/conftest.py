@@ -101,8 +101,3 @@ def create_teacher(university_service):
         subject=random.choice(list(SubjectEnum))
     )
     return university_service.create_teacher_user(teacher_request=teacher)
-
-
-@pytest.fixture(scope="function", autouse=False)
-def two_grades_values():
-    return random.sample(range(1, 6), 2)
