@@ -1,20 +1,28 @@
+import os
+
 import psycopg
+from dotenv import load_dotenv
+
+load_dotenv()
 
 
 def get_university_connection():
     return psycopg.connect(
         host="localhost",
         port=5431,
-        dbname="university",
-        user="postgres",
-        password="1234"
-    )
+        dbname=os.getenv("POSTGRES_DB_UNIVERSITY"),
+        user=os.getenv("POSTGRES_USER"),
+        password=os.getenv("POSTGRES_PASSWORD"),)
 
 
-def get_all_grades() -> list[int]:
+def clear_university_db():
     with get_university_connection() as connection:
         with connection.cursor() as cursor:
-            cursor.execute("SELECT grade FROM grades")
-            rows = cursor.fetchall()
-
-    return [row[0] for row in rows]
+            cursor.execute("""
+                TRUNCATE TABLE
+                    grades,
+                    students,
+                    teachers,
+                    groups
+                RESTART IDENTITY CASCADE;
+            """)

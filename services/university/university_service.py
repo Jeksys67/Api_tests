@@ -51,27 +51,30 @@ class UniversityService(BaseService):
         response = self.student_helper.delete_student(student_id=student_id)
         return SuccessResponse(**response.json())
 
-    def show_grade_statistics(
+    def get_grade_statistics(
             self,
             student_id: int | None = None,
             teacher_id: int | None = None,
             group_id: int | None = None) -> GradeStatisticResponse:
-        params = {
-            "student_id": student_id,
-            "teacher_id": teacher_id,
-            "group_id": group_id
-        }
-
-        params = {
-            key: value
-            for key, value in params.items()
-            if value is not None
-        }
-
-        response = self.grade_helper.get_grade_stats(params=params)
+        response = self.grade_helper.get_grade_stats(
+            student_id=student_id,
+            teacher_id=teacher_id,
+            group_id=group_id)
 
         return GradeStatisticResponse(**response.json())
 
-    def show_teacher_info(self, teacher_id: int) -> TeacherResponse:
+    def get_teacher_info(self, teacher_id: int) -> TeacherResponse:
         response = self.teacher_helper.get_teacher(teacher_id=teacher_id)
         return TeacherResponse(**response.json())
+
+    def delete_grade(self, grade_id: int) -> SuccessResponse:
+        response = self.grade_helper.delete_grade(grade_id=grade_id)
+        return SuccessResponse(**response.json())
+
+    def delete_teacher(self, teacher_id: int) -> SuccessResponse:
+        response = self.teacher_helper.delete_teacher(teacher_id=teacher_id)
+        return SuccessResponse(**response.json())
+
+    def delete_group(self, group_id: int) -> SuccessResponse:
+        response = self.group_helper.delete_group(group_id=group_id)
+        return SuccessResponse(**response.json())
