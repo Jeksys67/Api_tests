@@ -8,7 +8,6 @@ __pycache__/
 logs/
 
 .env
-docker-compose.yml
 
 .venv/
 venv/

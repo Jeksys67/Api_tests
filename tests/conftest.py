@@ -1,6 +1,8 @@
 import random
+import time
 
 import pytest
+import requests
 from faker import Faker
 
 from logger.logger import Logger
@@ -157,9 +159,31 @@ def grade_factory(university_service, create_student, create_teacher):
     for grade_to_delete in reversed(created_grades):
         university_service.delete_grade(grade_id=grade_to_delete.id)
 
+
 @pytest.fixture
 def clean_university():
     yield
 
     clear_university_db()
 
+
+def wait_for_service(url: str, timeout: int = 180):
+    start_time = time.time()
+
+    while time.time() < start_time + timeout:
+        try:
+            response = requests.get(url + "/docs", timeout=5)
+            response.raise_for_status()
+            return
+        except requests.RequestException:
+            time.sleep(1)
+
+    raise RuntimeError(
+        f"Service {url} wasn't started during {timeout} seconds."
+    )
+
+
+@pytest.fixture(scope="session", autouse=True)
+def services_readiness():
+    wait_for_service(AuthService.SERVICE_URL)
+    wait_for_service(UniversityService.SERVICE_URL)
