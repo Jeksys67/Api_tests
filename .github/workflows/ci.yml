@@ -2,9 +2,6 @@ name: CI
 
 on:
   pull_request:
-  push:
-    branches:
-      - main
 
 permissions:
   contents: read
@@ -78,7 +75,7 @@ jobs:
           path: allure-report
 
   deploy:
-    if: always() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: always()
     needs: ci
     runs-on: ubuntu-latest
 
