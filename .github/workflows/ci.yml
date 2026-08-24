@@ -3,6 +3,11 @@ name: CI
 on:
   pull_request:
 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
 jobs:
   ci:
     runs-on: ubuntu-latest
@@ -50,7 +55,35 @@ jobs:
             -e POSTGRES_DB_UNIVERSITY="$POSTGRES_DB_UNIVERSITY" \
             -v "${{ github.workspace }}/allure-results:/app/allure-results" \
             api-tests
-          
-      - name: Check Allure results
+
+      - name: Install Allure CLI
         if: always()
-        run: ls -la allure-results
+        run: npm install -g allure-commandline
+
+      - name: Generate Allure Report
+        if: always()
+        run: allure generate allure-results -o allure-report --clean
+
+      - name: Configure Pages
+        if: always()
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        if: always()
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: allure-report
+
+  deploy:
+    if: always()
+    needs: ci
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
