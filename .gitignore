@@ -11,3 +11,7 @@ logs/
 
 .venv/
 venv/
+
+allure-results/
+allure-results-copy/
+allure-report/

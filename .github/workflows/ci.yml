@@ -48,4 +48,9 @@ jobs:
             -e POSTGRES_PASSWORD="$POSTGRES_PASSWORD" \
             -e POSTGRES_DB_AUTH="$POSTGRES_DB_AUTH" \
             -e POSTGRES_DB_UNIVERSITY="$POSTGRES_DB_UNIVERSITY" \
+            -v "${{ github.workspace }}/allure-results:/app/allure-results" \
             api-tests
+          
+      - name: Check Allure results
+        if: always()
+        run: ls -la allure-results
