@@ -40,5 +40,12 @@ jobs:
       - name: Build image
         run: docker build -t api-tests .
 
-      - name: Run Api tests
-        run: docker run --network host api-tests
+      - name: Run API tests
+        run: |
+          docker run \
+            --network host \
+            -e POSTGRES_USER="$POSTGRES_USER" \
+            -e POSTGRES_PASSWORD="$POSTGRES_PASSWORD" \
+            -e POSTGRES_DB_AUTH="$POSTGRES_DB_AUTH" \
+            -e POSTGRES_DB_UNIVERSITY="$POSTGRES_DB_UNIVERSITY" \
+            api-tests
