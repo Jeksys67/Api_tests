@@ -1,6 +1,6 @@
 from services.university.models.grade_statistics_response import GradeStatisticResponse
-from test_tools.soft_assert import SoftAssert
 from utils.generate_value import generate_grade_values
+from utils.soft_assert import SoftAssert
 
 
 class TestGradeStatistics:

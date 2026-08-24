@@ -1,7 +1,6 @@
 import random
 import string
 
-
 SPECIAL_CHARS = '!#$%&()*+,-./:;<=>?@[]^_`{|}~'
 
 

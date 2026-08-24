@@ -1,7 +1,7 @@
 import random
 
-from faker import Faker
 import requests.status_codes
+from faker import Faker
 
 from services.university.helpers.group_helper import GroupHelper
 from services.university.helpers.student_helper import StudentHelper

@@ -1,11 +1,11 @@
 .idea/
 .pytest_cache/
-
 __pycache__/
 *.py[cod]
 
-logs/
+.ruff_cache/
 
+logs/
 
 .env
 docker-compose.yml

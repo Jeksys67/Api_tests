@@ -1,6 +1,5 @@
 import logging
 import sys
-
 from logging.handlers import RotatingFileHandler
 
 from .logger_config import LoggerConfig

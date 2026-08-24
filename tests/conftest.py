@@ -1,6 +1,7 @@
 import random
 
 import pytest
+from faker import Faker
 
 from logger.logger import Logger
 from services.auth.auth_service import AuthService
@@ -14,8 +15,6 @@ from services.university.models.student_request import StudentRequest
 from services.university.models.teacher_request import TeacherRequest
 from services.university.university_service import UniversityService
 from utils.api_utils import ApiUtils
-from faker import Faker
-
 from utils.db_utils import clear_university_db
 from utils.generate_value import generate_grade_values
 

@@ -1,4 +1,4 @@
-from pydantic import BaseModel, ConfigDict, EmailStr, field_validator, Field
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 
 SPECIAL_CHARS = '!#$%&()*+,-./:;<=>?@[]^_`{|}~'
 

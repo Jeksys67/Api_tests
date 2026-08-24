@@ -16,9 +16,8 @@ def get_university_connection():
 
 
 def clear_university_db():
-    with get_university_connection() as connection:
-        with connection.cursor() as cursor:
-            cursor.execute("""
+    with get_university_connection() as connection, connection.cursor() as cursor:
+        cursor.execute("""
                 TRUNCATE TABLE
                     grades,
                     students,

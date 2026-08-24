@@ -1,6 +1,6 @@
 from pydantic import BaseModel, ConfigDict, Field
 
-from services.university.models.base_grade import MIN_GRADE, MAX_GRADE
+from services.university.models.base_grade import MAX_GRADE, MIN_GRADE
 
 
 class GradeStatisticResponse(BaseModel):

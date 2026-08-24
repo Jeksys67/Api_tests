@@ -1,7 +1,8 @@
 import random
-import requests.status_codes
 
+import requests.status_codes
 from faker import Faker
+
 from services.university.helpers.teacher_helper import TeacherHelper
 from services.university.models.base_teacher import SubjectEnum
 
