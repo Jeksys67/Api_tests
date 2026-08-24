@@ -36,3 +36,9 @@ jobs:
 
       - name: Run Docker Compose
         run: docker compose up -d
+
+      - name: Build image
+        run: docker build -t api-tests .
+
+      - name: Run Api tests
+        run: docker run --network host api-tests
