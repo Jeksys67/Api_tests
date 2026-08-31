@@ -1,0 +1,16 @@
+.idea/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+
+.ruff_cache/
+
+logs/
+
+.env
+
+.venv/
+venv/
+
+allure-results/
+allure-report/
