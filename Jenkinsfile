@@ -4,17 +4,34 @@ pipeline {
     }
 
     stages {
-        stage('Check repository') {
+        stage('Install dependencies') {
             steps {
-                sh 'echo "=== WORKSPACE ==="'
-                sh 'pwd'
-
-                sh 'echo "=== FILES ==="'
-                sh 'ls -la'
-
-                sh 'echo "=== GIT ==="'
-                sh 'git status'
+                sh 'python3 -m venv .venv'
+                sh '.venv/bin/pip install --upgrade pip'
+                sh '.venv/bin/pip install -r requirements.txt'
             }
+        }
+
+        stage('Ruff') {
+            steps {
+                sh '.venv/bin/ruff check .'
+            }
+        }
+
+        stage('Tests') {
+            steps {
+                sh '.venv/bin/pytest -v --alluredir=allure-results'
+            }
+        }
+    }
+
+    post {
+        always {
+            allure([
+                includeProperties: false,
+                jdk: '',
+                results: [[path: 'allure-results']]
+            ])
         }
     }
 }
